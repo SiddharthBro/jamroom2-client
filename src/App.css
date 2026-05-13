@@ -1,35 +1,33 @@
 /* ============================================================
    JAMROOM 2 — STUDIO COMMAND CENTER STYLES
-   Aesthetic: Dark neon, military-futuristic, glowing panels
    ============================================================ */
 
-/* Import Rajdhani font from Google Fonts — futuristic military style */
 @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
 
 /* ============================================================
-   CSS VARIABLES — Change these to retheme the whole app
+   CSS VARIABLES
    ============================================================ */
 :root {
-  --bg: #050508;              /* Deep black background */
-  --bg2: #0a0a12;             /* Slightly lighter panel bg */
-  --bg3: #0f0f1a;             /* Input/card bg */
-  --purple: #b347ea;          /* Neon purple accent */
-  --orange: #ff6b35;          /* Neon orange accent */
-  --cyan: #00d4ff;            /* Cyan highlight */
-  --green: #39ff14;           /* Neon green for live indicator */
-  --red: #ff3333;             /* Error red */
-  --text: #e8e8f0;            /* Main text color */
-  --text-dim: #8888aa;        /* Dimmed text */
-  --border: rgba(179, 71, 234, 0.3);     /* Purple glow border */
-  --border-bright: rgba(179, 71, 234, 0.8); /* Bright version */
-  --glow: 0 0 20px rgba(179, 71, 234, 0.4); /* Purple glow shadow */
+  --bg: #050508;
+  --bg2: #0a0a12;
+  --bg3: #0f0f1a;
+  --purple: #b347ea;
+  --orange: #ff6b35;
+  --cyan: #00d4ff;
+  --green: #39ff14;
+  --red: #ff3333;
+  --text: #e8e8f0;
+  --text-dim: #8888aa;
+  --border: rgba(179, 71, 234, 0.3);
+  --border-bright: rgba(179, 71, 234, 0.8);
+  --glow: 0 0 20px rgba(179, 71, 234, 0.4);
   --glow-orange: 0 0 20px rgba(255, 107, 53, 0.5);
   --font: 'Rajdhani', sans-serif;
   --font-mono: 'Share Tech Mono', monospace;
 }
 
 /* ============================================================
-   GLOBAL RESET & BASE
+   GLOBAL RESET
    ============================================================ */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -49,13 +47,13 @@ html, body, #root {
 }
 
 /* ============================================================
-   SCANLINES OVERLAY — gives a CRT monitor feel
+   SCANLINES OVERLAY
    ============================================================ */
 .scanlines {
   position: fixed;
   top: 0; left: 0;
   width: 100%; height: 100%;
-  pointer-events: none;   /* Clicks pass through this layer */
+  pointer-events: none;
   z-index: 9999;
   background: repeating-linear-gradient(
     0deg,
@@ -66,7 +64,6 @@ html, body, #root {
   );
 }
 
-/* Subtle grid texture on body */
 body::before {
   content: '';
   position: fixed;
@@ -81,7 +78,7 @@ body::before {
 }
 
 /* ============================================================
-   LANDING SCREEN (Screen 1 & 2)
+   LANDING SCREEN
    ============================================================ */
 .landing-screen {
   min-height: 100vh;
@@ -107,7 +104,6 @@ body::before {
   z-index: 1;
 }
 
-/* Logo block */
 .logo-block {
   text-align: center;
   margin-bottom: 8px;
@@ -146,7 +142,6 @@ body::before {
   font-family: var(--font-mono);
 }
 
-/* Screen heading (name entry screen) */
 .screen-heading {
   font-size: 28px;
   font-weight: 700;
@@ -156,7 +151,6 @@ body::before {
   text-shadow: 0 0 20px var(--purple);
 }
 
-/* OR divider between buttons */
 .or-divider {
   font-family: var(--font-mono);
   color: var(--text-dim);
@@ -164,7 +158,6 @@ body::before {
   letter-spacing: 4px;
 }
 
-/* Landing button group */
 .landing-buttons {
   display: flex;
   flex-direction: column;
@@ -242,8 +235,52 @@ body::before {
   transition: color 0.2s;
 }
 
-.btn-back:hover {
+.btn-back:hover { color: var(--text); }
+
+/* Icon buttons — restart, skip ±10s */
+.btn-icon {
+  padding: 10px 14px;
+  background: rgba(179, 71, 234, 0.08);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--purple);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.btn-icon:hover:not(:disabled) {
+  background: rgba(179, 71, 234, 0.2);
+  box-shadow: var(--glow);
+  border-color: var(--border-bright);
+}
+
+.btn-icon:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Mute toggle button */
+.btn-mute {
+  background: rgba(179, 71, 234, 0.08);
+  border: 1px solid var(--border);
+  border-radius: 3px;
   color: var(--text);
+  font-size: 17px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.btn-mute:hover {
+  background: rgba(179, 71, 234, 0.2);
+  border-color: var(--border-bright);
 }
 
 /* ============================================================
@@ -289,7 +326,6 @@ body::before {
   font-weight: 400;
 }
 
-/* Room code input — large centered monospace */
 .code-input {
   font-family: var(--font-mono);
   font-size: 28px;
@@ -299,7 +335,7 @@ body::before {
 }
 
 /* ============================================================
-   MAIN APP SCREEN (Screen 3)
+   MAIN APP SCREEN
    ============================================================ */
 .app-screen {
   min-height: 100vh;
@@ -335,7 +371,6 @@ body::before {
   text-transform: uppercase;
 }
 
-/* Big glowing room code box — easy to read and share */
 .room-code-block {
   display: flex;
   align-items: center;
@@ -384,7 +419,6 @@ body::before {
   gap: 16px;
 }
 
-/* Role badge */
 .role-badge {
   padding: 6px 16px;
   border-radius: 3px;
@@ -407,7 +441,6 @@ body::before {
   color: var(--cyan);
 }
 
-/* User count */
 .user-count {
   font-family: var(--font-mono);
   font-size: 13px;
@@ -416,19 +449,19 @@ body::before {
 }
 
 /* ============================================================
-   MAIN BODY — PLAYER + CHAT SIDE BY SIDE
+   MAIN BODY
    ============================================================ */
 .app-body {
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr 340px; /* Player gets most space, chat is fixed width */
+  grid-template-columns: 1fr 340px;
   gap: 0;
   min-height: 0;
   overflow: hidden;
 }
 
 /* ============================================================
-   PLAYER SECTION (LEFT)
+   PLAYER SECTION
    ============================================================ */
 .player-section {
   display: flex;
@@ -439,10 +472,9 @@ body::before {
   position: relative;
 }
 
-/* The video player box */
 .player-wrapper {
   width: 100%;
-  aspect-ratio: 16 / 9;  /* Maintains YouTube's aspect ratio */
+  aspect-ratio: 16 / 9;
   background: var(--bg2);
   border: 1px solid var(--border);
   border-radius: 4px;
@@ -451,7 +483,6 @@ body::before {
   box-shadow: var(--glow);
 }
 
-/* When no video is loaded */
 .player-placeholder {
   width: 100%;
   height: 100%;
@@ -475,7 +506,16 @@ body::before {
   max-width: 300px;
 }
 
-/* Audio unlock overlay for listeners */
+/* Transparent overlay that blocks listener clicks on YouTube controls */
+.player-lock {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 5;
+  cursor: not-allowed;
+}
+
+/* Audio unlock overlay */
 .unlock-overlay {
   position: absolute;
   top: 0; left: 0;
@@ -512,13 +552,11 @@ body::before {
   animation: pulse 2s infinite;
 }
 
-/* Pulsing animation for unlock button */
 @keyframes pulse {
   0%, 100% { box-shadow: 0 0 20px rgba(255,107,53,0.4); }
   50% { box-shadow: 0 0 50px rgba(255,107,53,0.9); }
 }
 
-/* Error message for unembeddable videos */
 .video-error {
   padding: 12px 16px;
   background: rgba(255, 51, 51, 0.1);
@@ -531,7 +569,7 @@ body::before {
 }
 
 /* ============================================================
-   CONTROL PANEL (Host controls)
+   CONTROL PANEL
    ============================================================ */
 .control-panel {
   background: var(--bg2);
@@ -543,7 +581,6 @@ body::before {
   gap: 16px;
 }
 
-/* URL input + Load button side by side */
 .url-loader {
   display: flex;
   gap: 10px;
@@ -576,21 +613,68 @@ body::before {
   box-shadow: var(--glow-orange);
 }
 
-/* Play/Pause button row */
+/* ============================================================
+   SEEK BAR
+   ============================================================ */
+.seek-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.time-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  letter-spacing: 1px;
+  min-width: 36px;
+}
+
+.time-label.right {
+  text-align: right;
+}
+
+/* Seek slider with colored fill using CSS variable --seek-pct */
+.seek-slider {
+  background: linear-gradient(
+    to right,
+    var(--purple) 0%,
+    var(--purple) var(--seek-pct, 0%),
+    var(--border) var(--seek-pct, 0%),
+    var(--border) 100%
+  ) !important;
+}
+
+.seek-slider:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* Listener seek bar — slightly dimmer, no pointer */
+.listener-seek {
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+/* ============================================================
+   PLAYBACK CONTROLS ROW
+   ============================================================ */
 .playback-controls {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .btn-playpause {
-  padding: 12px 32px;
+  padding: 12px 28px;
   background: rgba(179, 71, 234, 0.1);
   border: 1px solid var(--border-bright);
   border-radius: 3px;
   color: var(--purple);
   font-family: var(--font);
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   letter-spacing: 3px;
   cursor: pointer;
@@ -614,7 +698,6 @@ body::before {
   box-shadow: var(--glow-orange);
 }
 
-/* LIVE indicator — pulses when music is playing */
 .live-indicator {
   color: var(--green);
   font-family: var(--font-mono);
@@ -629,30 +712,24 @@ body::before {
   50% { opacity: 0.2; }
 }
 
-/* Volume row */
+/* ============================================================
+   VOLUME ROW
+   ============================================================ */
 .volume-row {
   display: flex;
   align-items: center;
-  gap: 14px;
-}
-
-.vol-label {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-dim);
-  letter-spacing: 2px;
-  white-space: nowrap;
+  gap: 12px;
 }
 
 .vol-value {
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--purple);
-  width: 36px;
+  min-width: 44px;
   text-align: right;
 }
 
-/* Volume/seek slider */
+/* Slider — shared by volume and seek */
 .slider {
   -webkit-appearance: none;
   appearance: none;
@@ -662,7 +739,7 @@ body::before {
   border-radius: 2px;
   outline: none;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background 0.2s;
 }
 
 .slider::-webkit-slider-thumb {
@@ -685,7 +762,25 @@ body::before {
   background: var(--border-bright);
 }
 
-/* Listener panel */
+.slider:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Seek slider overrides slider:hover so fill stays */
+.seek-slider:hover {
+  background: linear-gradient(
+    to right,
+    var(--purple) 0%,
+    var(--purple) var(--seek-pct, 0%),
+    var(--border-bright) var(--seek-pct, 0%),
+    var(--border-bright) 100%
+  ) !important;
+}
+
+/* ============================================================
+   LISTENER PANEL
+   ============================================================ */
 .listener-panel {
   background: var(--bg2);
   border: 1px solid var(--border);
@@ -693,12 +788,12 @@ body::before {
   padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .listener-msg {
   color: var(--text-dim);
-  font-size: 15px;
+  font-size: 14px;
   letter-spacing: 1px;
   display: flex;
   align-items: center;
@@ -707,14 +802,14 @@ body::before {
 }
 
 /* ============================================================
-   CHAT SECTION (RIGHT SIDEBAR)
+   CHAT SECTION
    ============================================================ */
 .chat-section {
   display: flex;
   flex-direction: column;
   background: var(--bg2);
   border-left: 1px solid var(--border);
-  height: calc(100vh - 72px); /* Fill available height */
+  height: calc(100vh - 72px);
 }
 
 .chat-header {
@@ -727,64 +822,77 @@ body::before {
   color: var(--purple);
   text-transform: uppercase;
   font-family: var(--font-mono);
+  flex-shrink: 0;
 }
 
 .chat-messages {
   flex: 1;
-  overflow-y: auto;   /* Scrollable message area */
+  overflow-y: auto;
   padding: 12px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
-/* Custom scrollbar */
-.chat-messages::-webkit-scrollbar {
-  width: 4px;
-}
+.chat-messages::-webkit-scrollbar { width: 4px; }
+.chat-messages::-webkit-scrollbar-track { background: var(--bg); }
+.chat-messages::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 2px; }
 
-.chat-messages::-webkit-scrollbar-track {
-  background: var(--bg);
-}
-
-.chat-messages::-webkit-scrollbar-thumb {
-  background: var(--border-bright);
-  border-radius: 2px;
-}
-
-/* Individual message */
+/* ============================================================
+   CHAT MESSAGES — WhatsApp style
+   ============================================================ */
 .chat-msg {
   padding: 8px 12px;
-  border-radius: 3px;
+  border-radius: 4px;
   font-size: 14px;
   line-height: 1.4;
+  max-width: 88%;
+  word-break: break-word;
 }
 
-/* System messages (join/leave/host change) */
+/* System messages — centered */
 .system-msg {
+  align-self: center;
+  max-width: 100%;
   text-align: center;
   background: rgba(179, 71, 234, 0.05);
+  border-radius: 4px;
+  padding: 4px 10px;
 }
 
 .sys-text {
   color: var(--text-dim);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 1px;
 }
 
-/* User chat messages */
+/* User messages shared */
 .user-msg {
-  background: var(--bg3);
-  border: 1px solid rgba(179, 71, 234, 0.1);
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
+}
+
+/* Your own messages — right side, purple */
+.own-msg {
+  align-self: flex-end;
+  background: rgba(179, 71, 234, 0.22);
+  border: 1px solid rgba(179, 71, 234, 0.45);
+  border-radius: 12px 12px 3px 12px;
+}
+
+/* Others' messages — left side, dark */
+.other-msg {
+  align-self: flex-start;
+  background: var(--bg3);
+  border: 1px solid rgba(179, 71, 234, 0.12);
+  border-radius: 12px 12px 12px 3px;
 }
 
 .msg-user {
   color: var(--orange);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -792,23 +900,24 @@ body::before {
 
 .msg-text {
   color: var(--text);
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .msg-time {
   color: var(--text-dim);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
   align-self: flex-end;
 }
 
-/* Chat input area */
+/* Chat input */
 .chat-input-row {
   display: flex;
   gap: 8px;
   padding: 12px;
   border-top: 1px solid var(--border);
   background: var(--bg3);
+  flex-shrink: 0;
 }
 
 .chat-input {
@@ -829,9 +938,7 @@ body::before {
   box-shadow: 0 0 10px rgba(179, 71, 234, 0.3);
 }
 
-.chat-input::placeholder {
-  color: var(--text-dim);
-}
+.chat-input::placeholder { color: var(--text-dim); }
 
 .btn-send {
   padding: 10px 16px;
@@ -851,11 +958,11 @@ body::before {
 }
 
 /* ============================================================
-   RESPONSIVE — MOBILE LAYOUT
+   RESPONSIVE — MOBILE
    ============================================================ */
 @media (max-width: 768px) {
   .app-body {
-    grid-template-columns: 1fr;  /* Stack vertically on mobile */
+    grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
   }
 
@@ -865,52 +972,30 @@ body::before {
     border-top: 1px solid var(--border);
   }
 
-  .room-code {
-    font-size: 20px;
-    letter-spacing: 4px;
-  }
+  .room-code { font-size: 20px; letter-spacing: 4px; }
+  .logo-title { font-size: 36px; }
+  .landing-content { padding: 32px 20px; margin: 16px; }
+  .app-header { padding: 10px 16px; flex-wrap: wrap; }
+  .url-loader { flex-direction: column; }
 
-  .logo-title {
-    font-size: 36px;
-  }
-
-  .landing-content {
-    padding: 32px 20px;
-    margin: 16px;
-  }
-
-  .app-header {
-    padding: 10px 16px;
-    flex-wrap: wrap;
-  }
-
-  .url-loader {
-    flex-direction: column;
+  .playback-controls {
+    justify-content: center;
   }
 }
 
 /* ============================================================
-   ANIMATIONS & TRANSITIONS
+   ANIMATIONS
    ============================================================ */
-
-/* Fade in for screen transitions */
 .landing-content,
 .app-screen {
   animation: fadeIn 0.3s ease-out;
 }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* Corner decorations on landing card */
 .landing-content::before,
 .landing-content::after {
   content: '';
@@ -922,13 +1007,11 @@ body::before {
 }
 
 .landing-content::before {
-  top: -1px;
-  left: -1px;
+  top: -1px; left: -1px;
   border-width: 2px 0 0 2px;
 }
 
 .landing-content::after {
-  bottom: -1px;
-  right: -1px;
+  bottom: -1px; right: -1px;
   border-width: 0 2px 2px 0;
 }
